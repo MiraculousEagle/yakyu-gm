@@ -29,6 +29,8 @@ tr.on td{background:var(--lamp);color:#17261f}th{cursor:pointer}input{font:inher
 .good{color:#17803d;font-weight:700}.bad{color:#c0182b;font-weight:700}@media(prefers-color-scheme:dark){.good{color:#5ee08a}.bad{color:#ff7a85}}tr.on .good,tr.on .bad{color:#17261f}
 .brk{color:#7c3aed;font-weight:700}@media(prefers-color-scheme:dark){.brk{color:#c4a5ff}}tr.on .brk{color:#17261f}
 table.ab{table-layout:fixed;background:var(--card);margin-bottom:8px}table.ab td,table.ab th{text-align:center;border:1px solid var(--line);padding:5px 2px;cursor:auto}table.ab td:first-child,table.ab th:first-child{position:static;text-align:center;font-size:12px}
+.mine{background:rgba(255,196,0,.25);border-left:4px solid #e0a100;padding:1px 6px;margin:2px 0;font-weight:600}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.st{background:var(--card);border-radius:8px;padding:6px 2px;text-align:center;font-size:12px}.st b{display:block;font-size:17px}
 </style>
 <header><b>野球GM</b> <span id="st"></span><nav id="nav"></nav></header><main id="m"></main>
 <script>
@@ -421,14 +423,14 @@ function record(r,f,z){const ru=z.w==r[0]?f.w:r[0],fl=f.w==r[1]?r[2]:r[1];(G.his
 let HS={m:0,y:null,t:null};
 function histView(){const H=G.hist||[];if(!H.length)return'<p>第一個球季結束後，這裡會出現歷史戰績。</p>';
  const sel=(k,o,v)=>`<select onchange="HS.${k}=+this.value;draw()">${o.map(([a,l])=>opt(a,l,a==v)).join('')}</select>`,tabs=`<div class=row>${btn('聯盟','HS.m=0;draw()',!HS.m)}${btn('球團','HS.m=1;draw()',HS.m)}`,pct=x=>(x.w/(x.w+x.l||1)).toFixed(3);
- if(!HS.m){const h=H.find(h=>h.y==HS.y)||H[H.length-1],top=h.rows[0];return tabs+sel('y',[...H].reverse().map(h=>[h.y,h.y+'年']),h.y)+`</div><p><b>總冠軍：${TM[h.champ][0]}</b><br>${h.cs}</p>`+tbl(['球團','勝','敗','和','勝率','勝差','得','失','季後賽'],h.rows.map(x=>[TM[x.t][0],x.w,x.l,x.d,pct(x),((top.w-x.w+x.l-top.l)/2).toFixed(1),x.rs,x.ra,x.po]))+`<h3>個人獎項</h3>`+tbl(['獎項','球員','球團'],h.aw)}
+ if(!HS.m){const h=H.find(h=>h.y==HS.y)||H[H.length-1],top=h.rows[0];return tabs+sel('y',[...H].reverse().map(h=>[h.y,h.y+'年']),h.y)+`</div><p><b>總冠軍：${TM[h.champ][0]}</b><br>${h.cs}</p>`+tbl(['球團','勝','敗','和','勝率','勝差','得','失','季後賽'],h.rows.map(x=>[tl(x.t),x.w,x.l,x.d,pct(x),((top.w-x.w+x.l-top.l)/2).toFixed(1),x.rs,x.ra,x.po]))+`<h3>個人獎項</h3>`+tbl(['獎項','球員','球團'],h.aw)}
  const t=HS.t??G.me,L=H.map(h=>({y:h.y,aw:h.aw.filter(a=>a[2]==t).length,...h.rows.find(x=>x.t==t)})),sum=k=>L.reduce((n,x)=>n+x[k],0),T={w:sum('w'),l:sum('l')};
  return tabs+sel('t',TM.map((q,i)=>[i,q[0]]),t)+`</div><p>${L.length}季　通算 ${T.w}勝${T.l}敗${sum('d')}和（勝率 ${pct(T)}）<br>總冠軍 ${L.filter(x=>x.po=='冠軍').length} 次　例行賽第一 ${L.filter(x=>x.rk==1).length} 次　季後賽 ${L.filter(x=>x.po!='未晉級').length} 次</p>`+tbl(['年度','名次','勝','敗','和','勝率','季後賽','打率','OPS','全壘打','盜壘','得分','失分','防禦率','守備率','個人獎'],[...L].reverse().map(x=>[x.y,x.rk,x.w,x.l,x.d,pct(x),x.po,x.avg,x.ops,x.hr,x.sb,x.rs,x.ra,x.era,x.fp,x.aw]))}
 function career(p){const c=k=>((p.c||{})[k]||0)+(p.s[k]||0);return isP(p)?`生涯 ${c('g')}場 ${c('w')}勝${c('l')}敗 ${c('sv')}救援 ${c('hd')}中繼 ${c('so')}K`:`生涯 ${c('g')}場 ${c('h')}安 ${c('hr')}轟 ${c('rbi')}打點 ${c('sb')}盜`}
 let ALL=false;
-const title=g=>`第${g.r}節　${TM[g.a][0]} ${g.y}－${g.x} ${TM[g.h][0]}`;
+const title=g=>`第${g.r}節　${tl(g.a)} ${g.y}－${g.x} ${tl(g.h)}`;
 function gamesView(){const g=BOX!=null&&G.box.find(b=>b.id===BOX);
- if(!g){const l=G.box.filter(b=>ALL||b.h==G.me||b.a==G.me);return`<div class=row>${btn('本隊','ALL=false;draw()',!ALL)}${btn('全部（近期）','ALL=true;draw()',ALL)}</div>`+(l.map(b=>`<div class=row>${b.id?btn(title(b)+(b.ms?.length?' ★':''),`BOX=${b.id};draw();scrollTo(0,0)`):title(b)+'（無詳細數據）'}</div>`).join('')||'尚無比賽')}
+ if(!g){const l=G.box.filter(b=>ALL||b.h==G.me||b.a==G.me);return`<div class=row>${btn('本隊','ALL=false;draw()',!ALL)}${btn('全部（近期）','ALL=true;draw()',ALL)}</div>`+(l.map(b=>`<div class=row>${title(b)+(b.id?btn('Box'+(b.ms?.length?' ★':''),`BOX=${b.id};draw();scrollTo(0,0)`):'（無詳細數據）')}</div>`).join('')||'尚無比賽')}
  const team=(t,x)=>`<h3>${TM[t][0]} 打擊</h3>`+tbl(['打者','守','打數','得分','安打','轟','打點','四壞','三振','盜壘','失誤','打擊率'],x.b.map(r=>[...r,...Array(Math.max(0,12-r.length)).fill('-')]))+`<h3>${TM[t][0]} 投手</h3>`+tbl(['投手','局數','被安打','奪三振','四壞','失分','自責','防禦率'],x.p.map(r=>[...r,...Array(Math.max(0,8-r.length)).fill('-')]));
  return`<div class=row>${btn('返回賽事列表','BOX=null;draw()')}</div><h3>${title(g)}</h3>`+tbl(['',...g.al.map((x,i)=>i+1),'計'],[[TM[g.a][0],...g.al,g.y],[TM[g.h][0],...g.al.map((x,i)=>g.hl[i]??'×'),g.x]])+(g.ms.length?`<h3>★ 里程碑與亮點</h3>${g.ms.join('<br>')}`:'')+team(g.a,g.ba)+team(g.h,g.bh)}
 let D2={g:0,k:'b',adv:0,t:null,far:0,car:0,col:'',dir:-1};
@@ -456,17 +458,40 @@ function ren(team,i){const p=team?null:P(i),cur=team?TM[i][0]:p.n,orig=team?DEF[
    if(!team){p.orig=orig;p.face=p.face||orig}swapName(cur,nu);if(team)(G.tn=G.tn||[])[i]=nu;else if(!G.used.includes(orig))G.used.push(orig)}
   if(team)(G.abbr=G.abbr||[])[i]=ab;names();d.remove();done()};
  b[0].onclick=()=>d.remove();b[1].onclick=()=>apply(orig,team?orig.slice(-2):'');b[2].onclick=()=>apply(inp[0].value.trim(),team?inp[1].value.trim().replace(/[<>"'`&\\]/g,''):'')}
+/* 快訊：姓名可點選，本隊相關整條標示 */
+function newsList(){const all=G.pl.filter(p=>p&&p.t>=0).sort((a,b)=>b.n.length-a.n.length),me=TM[G.me][0];
+ return G.news.map(t=>{const p=all.find(p=>t.includes(p.n)),club=TM.find(x=>t.includes(x[0]+' ')),mine=club?club[0]==me:t.includes(me)||/引退|釋出|受傷|傷癒|習得/.test(t)||p?.t==G.me;
+  const h=p?t.replace(p.n,`<a href="#" onclick="SEL=${p.i};draw();scrollTo(0,0);return false" style="color:inherit">${p.n}</a>`):t;return`<div class="${mine?'mine':''}">${TM.reduce((s,x,i)=>s.split(x[0]).join(tl(i)),h)}</div>`}).join('')}
+let TV=0;
+const tl=t=>`<a href="#" onclick="openTeam(${t});return false" style="color:inherit;text-decoration:underline">${TM[t][0]}</a>`;
+function openTeam(t){TV=t;V='club';SEL=null;BOX=null;draw();scrollTo(0,0)}
+function go(v){const t=TV;if(v=='roster'){F.t=t;F.u='all';F.pos=''}if(v=='data'){D2.g=0;D2.t=t}if(v=='hist'){HS.m=1;HS.t=t}V=v;draw()}
+function clubView(){const t=TV,T=G.tm[t],R=rank(),top=G.tm[R[0]],a=team(t),gp=T.w+T.l+T.d;
+ const sum=i=>{const o={};for(const p of team(i))for(const k in p.s){const x=/^F[oapde]/.test(k)?k.slice(0,2):k;o[x]=(o[x]||0)+p.s[k]}return Z(o)},all=G.tm.map((x,i)=>sum(i));
+ const stat=(label,fn,f,dir=1)=>{const v=all.map(fn),m=v[t];return`<div class=st><b>${m==null?'-':f(m)}</b>${label}${m==null?'':` ${1+v.filter(x=>x!=null&&(x-m)*dir>1e-9).length}位`}</div>`};
+ let n=0,w=null;for(const b of G.box){if(b.h!=t&&b.a!=t)continue;const d=(b.h==t?b.x-b.y:b.y-b.x),r=d>0?'勝':d<0?'敗':'和';if(w&&r!=w)break;w=r;n++}
+ const own=i=>{const p=i==null?null:P(i);return p&&p.t==t?p:null};
+ const lead=(label,list,fn,f)=>{const p=[...list].sort((x,y)=>fn(y)-fn(x))[0];return p&&fn(p)>0?[label,nm(p),f(p)]:[label,'-','-']},bats=a.filter(p=>!isP(p)),ps=a.filter(isP),q=bats.filter(p=>p.s.pa>=gp*3.1);
+ const pit=(l,p)=>p?[l,nm(p),`${p.s.w}-${p.s.l}`,p.s.sv,era(p.s),ip(p.s)]:[l,'-','-','-','-','-'];
+ return`<div style="border-left:6px solid ${KIT[t][0]};padding-left:8px"><b style="font-size:19px">${TM[t][0]}</b><br>${TM[t][1]}　${G.yr}年</div>
+ <h3>本季戰績</h3><div class=sg><div class=st><b>${R.indexOf(t)+1}</b>名次</div><div class=st><b>${T.w}-${T.l}</b>勝敗（和${T.d}）</div><div class=st><b>${((top.w-T.w+T.l-top.l)/2).toFixed(1)}</b>勝差</div><div class=st><b>${w?n+(n>1?'連':'')+w:'-'}</b>近況</div></div>
+ <h3>團隊成績（聯盟排名）</h3><div class=sg>${stat('打率',S=>S.ab?S.h/S.ab:null,x=>x.toFixed(3).slice(1))}${stat('全壘打',S=>S.hr,x=>x)}${stat('防禦率',S=>S.o?S.er*27/S.o:null,x=>x.toFixed(2),-1)}${stat('守備率',S=>S.Fp+S.Fa+S.Fe?(S.Fp+S.Fa)/(S.Fp+S.Fa+S.Fe):null,x=>x.toFixed(3).replace(/^0/,''))}</div>
+ <h3>先發打線</h3>`+tbl(['棒','選手','守','打率','轟','打點'],T.lu.map(([i,d],k)=>{const p=own(i);return p?[k+1,nm(p),PN[d],avg(p.s),p.s.hr,p.s.rbi]:[k+1,'-',PN[d],'-','-','-']}))
+ +`<h3>輪值與終結者</h3>`+tbl(['','投手','勝敗','救援','防禦率','局數'],[...T.sp.map((i,k)=>pit(k+1,own(i))),pit('終',own(T.cl))])
+ +`<h3>隊內領先</h3>`+tbl(['項目','選手','成績'],[lead('打率',q.length?q:bats,p=>p.s.ab?p.s.h/p.s.ab:0,p=>avg(p.s)),lead('全壘打',bats,p=>p.s.hr,p=>p.s.hr),lead('打點',bats,p=>p.s.rbi,p=>p.s.rbi),lead('盜壘',bats,p=>p.s.sb,p=>p.s.sb),lead('勝投',ps,p=>p.s.w,p=>p.s.w),lead('救援',ps,p=>p.s.sv,p=>p.s.sv)])
+ +`<div class=row>${btn('全部球員',"go('roster')")}${G.phase=='draft'?'':btn('數據',"go('data')")}${btn('歷史',"go('hist')")}</div>`}
 function draw(){names();const m=document.getElementById('m'),nav=document.getElementById('nav'),st=document.getElementById('st');
  if(!G){st.textContent='';nav.innerHTML='';m.innerHTML=`<h3>選擇要執掌的球團</h3>${TM.map((t,i)=>`<div class=row>${btn(t[0],`init(${i});done()`)} ${t[1]}</div>`).join('')}${slots()}<h3>讀取備份碼</h3><textarea id=io></textarea>${btn('匯入備份碼','load()')}<p>${msg}</p>`;return}
  st.textContent=`${TM[G.me][0]}　${G.yr}年 ${G.phase=='draft'?'選秀會':'第'+Math.min(G.rd,days())+'／'+days()+'節'+(G.phase=='season'&&!today(G.rd).length?'（移動日）':'')}`;
  const tabs=G.phase=='draft'?[['draft','選秀'],['team','陣容'],['roster','球員'],['hist','歷史'],['hof','名人堂'],['save','存檔']]:[['home','戰況'],['team','陣容'],['roster','球員'],['stats','排行'],['data','數據'],['field','守備'],['hist','歷史'],['hof','名人堂'],['games','賽事'],['save','存檔']];
- if(!tabs.some(t=>t[0]==V))V=tabs[0][0];nav.innerHTML=tabs.map(t=>btn(t[1],`V='${t[0]}';SEL=null;BOX=null;draw()`,V==t[0])).join('');
+ if(V!='club'&&!tabs.some(t=>t[0]==V))V=tabs[0][0];nav.innerHTML=tabs.map(t=>btn(t[1],`V='${t[0]}';SEL=null;BOX=null;draw()`,V==t[0])).join('');
  let h=msg?`<p><b>${msg}</b></p>`:'';const T=G.tm[G.me],mine=team(G.me);
  if(SEL!=null&&P(SEL))h+=card(P(SEL));
  else if(V=='draft'){const D=G.D;h+=`<h3>第 ${D.rd} 輪指名</h3><p>${D.rd==1?'各隊同時指名，重複則抽籤':'依順位輪流指名'}。點欄位名稱排序，點姓名看能力。</p>`+draftBoard()+`<h3>選秀名單</h3>`+filters()+`${pending()}<h3>指名紀錄</h3>${D.log.join('<br>')}${growth()}`}
  else if(V=='home'){h+=G.phase=='end'?`<p><b>${G.champ}</b></p>${btn('進入季後：成長、引退與選秀','offseason()')}`:`<div class=row>${btn('下一節','sim(1)')}${btn('一週','sim(6)')}${btn('一個月','sim(24)')}${btn('打完例行賽','sim(days())')}</div>`;
-  const r=rank(),top=G.tm[r[0]];h+=tbl(['球團','勝','敗','和','勝率','勝差','得','失'],r.map(t=>{const x=G.tm[t];return[TM[t][0],x.w,x.l,x.d,pct(t).toFixed(3),((top.w-x.w+x.l-top.l)/2).toFixed(1),x.rs,x.ra]}))+`${growth()}<h3>球隊快訊</h3>${G.news.join('<br>')}`}
+  const r=rank(),top=G.tm[r[0]];h+=tbl(['球團','勝','敗','和','勝率','勝差','得','失'],r.map(t=>{const x=G.tm[t];return[tl(t),x.w,x.l,x.d,pct(t).toFixed(3),((top.w-x.w+x.l-top.l)/2).toFixed(1),x.rs,x.ra]}))+`${growth()}<h3>球隊快訊</h3>${newsList()}`}
  else if(V=='save')h+=slots()+`<h3>備份碼</h3><div class=row>${btn('產生備份碼',"document.getElementById('io').value=JSON.stringify(G)")}${btn('匯入備份碼','load()')}</div><textarea id=io></textarea><h3>球隊名稱</h3><div class=row>${TM.map((x,i)=>btn('改 '+x[0],`ren(1,${i})`)).join('')}</div><h3>球員頭像</h3><div class=row>${btn(AV.on?'關閉頭像':'開啟頭像',"setAV('on')")}</div><h3>重新開局</h3>${btn(G.ask?'再按一次確定刪除':'重新開局','reset()')}`;
+ else if(V=='club')h+=clubView();
  else if(V=='data')h+=dataView();
  else if(V=='field')h+=fieldView();
  else if(V=='hof')h+=hofView();
