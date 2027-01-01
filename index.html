@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hant">
 <meta charset="utf-8">
-<title>野球GM：五球團聯盟</title>
-<meta name="claude:search" content="手機版棒球經營模擬遊戲。擔任虛構五球團聯盟的GM兼監督，參加選秀、安排陣容與訓練、模擬整季與季後賽。類似OOTP的文字數據介面。">
+<title>野球GM：六球團聯盟</title>
+<meta name="claude:search" content="手機版棒球經營模擬遊戲。擔任虛構六球團聯盟的GM兼監督，參加選秀、安排陣容與訓練、模擬整季與季後賽。類似OOTP的文字數據介面。">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 :root{color-scheme:light;--bg:#eef2ee;--card:#fff;--ink:#17261f;--line:#c5d1c9;--board:#14432f;--chalk:#f4f8ef;--lamp:#ffd23f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -32,7 +32,7 @@ table.ab{table-layout:fixed;background:var(--card);margin-bottom:8px}table.ab td
 </style>
 <header><b>野球GM</b> <span id="st"></span><nav id="nav"></nav></header><main id="m"></main>
 <script>
-const TM=[['浪速雷神','強打'],['瀨戶潮騎','投手王國'],['北斗天馬','機動力'],['信州若鹿','年輕育成'],['湘南老鷗','老練勁旅']],
+const TM=[['浪速雷神','強打'],['瀨戶潮騎','投手王國'],['北斗天馬','機動力'],['信州青嵐','年輕育成'],['湘南老鷗','老練勁旅'],['甲斐岩龜','鐵壁守備']],
 SN='佐藤 鈴木 高橋 田中 伊藤 渡邊 山本 中村 小林 加藤 吉田 山田 松本 井上 木村 清水 森 池田 橋本 石川 前田 藤田 岡田 後藤 長谷川 村上 近藤 坂本 遠藤 青木 西村 福田 太田 三浦 藤井 岡本 中島 原田 小野 竹內 齋藤 山崎 阿部 森田 山下 石井 中川 小川 長野 菅原 久保 松田 菊地 野口 新井 渡部 櫻井 杉山 古川 大塚 平野 市川 望月 荒木 五十嵐 一之瀨 鳳 神宮寺 西園寺 御手洗 小鳥遊 東雲 如月 九條 鷹司 八神 霧島 冰室 黑澤 白石 赤城 青柳 綠川 早乙女 四宮 五條 六角 七瀨 千葉 百瀨 萬代 榊原 柊 楠木 桐生 榎本 椎名 柏木 梶原 樋口 堀內 矢吹 弓削 鬼塚 龍崎 虎杖 熊谷 鹿島 犬飼 猿渡 鳥海 鮫島 鶴見 龜田 蜂須賀 雨宮 雪村 風間 雷門 雲井 星野 月岡 日向 天海 海老原 瀧澤 瀨尾 峰岸 嵐山 砂川 磯貝 濱口 浦上 津川 沼田 澤村 井吹 城戶 宮澤 神崎 真壁 不破 不知火 蓮見 花房 藤堂 伊集院 武者小路 勅使河原 長曾我部 綾小路 北大路 南雲 東條 西郷 結城 黑鐵 銀林 金城'.split(' '),
 GN='翔太 大輝 健太 拓海 蓮 陽翔 颯 悠真 直樹 和也 達也 雄大 亮 駿 一輝 隼人 涼介 誠 圭 樹 將吾 海斗 智也 修平 陸 湊 樹生 朔 律 凪 暖 新 蒼空 陽向 結翔 悠人 大和 琉生 颯太 奏多 瑛太 伊織 理玖 晴 煌 迅 仁 凌 玲 怜 司 匠 巧 剛 豪 猛 勇氣 勝利 正義 信長 秀吉 龍之介 虎太郎 獅童 鷹也 隼 鷲 翼 大地 大空 大海 春樹 夏樹 秋人 冬馬 一郎 二郎 三郎 宗一郎 慎之介 清志郎 源 玄 弦 絃太 周 航 航平 洋平 康介 浩二 光輝 輝星 流星 北斗 昴 旭 曉 朝陽 夕也 夜一 千尋 萬里 百輝 真央 真司 雅人 雅樂 禮央 塁 球道 快 颯真 蒼真 瑞樹 瑞稀 晃 明 昊 暉 燿 燎 烈 岳 嶺 峻 崇 尊 貴史 俊介 俊足 敏行 賢人 聖也 騎士'.split(' '),
 FN='瓊斯 馬丁尼茲 米勒 羅德里奎 史密斯 加西亞 布朗 桑塔納 威爾森 佩雷茲 約翰遜 戴維斯 洛佩茲 岡薩雷斯 泰勒 莫爾 傑克森 懷特 哈里斯 克拉克 沃克 霍爾 艾倫 楊格 金恩 萊特 斯科特 托雷斯 阮 希爾 弗洛雷斯 格林 亞當斯 尼爾森 貝克 里維拉 坎貝爾 米歇爾 卡特 羅伯茲 梅希亞 阿爾瓦雷茲 卡斯楚 奧提茲'.split(' '),
@@ -41,7 +41,7 @@ BR=['滑球','曲球','指叉','變速','卡特','伸卡'],
 /* 名稱,0野1投,條件,能力,增減 */
 TR=[['得點圈○',0,'s','con',12],['得點圈×',0,'s','con',-10],['左投剋星',0,'l','con',10],['逆境○',0,'b','pow',10],['終盤之男',0,'e','con',10],['主場型',0,'h','pow',6],['廣角砲',0,'a','pow',5],['安打製造機',0,'a','con',5],['得點圈重砲',0,'s','pow',12],['三振怪',0,'a','con',-6],['盜壘○',0,'a','spd',10],['走壘×',0,'a','spd',-10],['鐵人',0,'a','inj',-1],['易受傷',0,'a','inj',2],['努力家',0,'a','grow',1],
 ['危機○',1,'s','stf',10],['危機×',1,'s','stf',-10],['左打剋星',1,'l','stf',10],['尾勁○',1,'a','stf',5],['精密控球',1,'a','ctl',6],['四壞球',1,'a','ctl',-8],['後勁○',1,'e','stf',8],['慢熱',1,'first','ctl',-12],['鬥志',1,'b','stf',7],['主場型',1,'h','ctl',6],['不屈',1,'a','sta',10],['鐵臂',1,'a','inj',-1],['玻璃肘',1,'a','inj',2],['努力家',1,'a','grow',1],['重球',1,'a','hr',1]],
-MENU={0:{auto:'均衡',hit:'打擊綜合（打/力/選）',fld:'守備綜合（守/臂/捕）',traj:'彈道（費時）',con:'打擊',eye:'選球',pow:'力量',spd:'走力',arm:'臂力',def:'守備',cat:'捕球',sk:'特技特訓',rest:'休養'},1:{auto:'均衡',vs:'球威強化（速/威）',tec:'投球技術（控/體/變）',vel:'球速',stf:'球威',ctl:'控球',sta:'體力',br:'變化球',sk:'特技特訓',rest:'休養'}};
+MENU={0:{auto:'均衡',hit:'打擊綜合（打/選/力）',fld:'守備綜合（守/臂/捕）',traj:'彈道（費時）',con:'打擊',eye:'選球',pow:'力量',spd:'走力',def:'守備',arm:'臂力',cat:'捕球',sk:'特技特訓',rest:'休養'},1:{auto:'均衡',vs:'球威強化（速/威）',tec:'投球技術（控/體/變）',vel:'球速',stf:'球威',ctl:'控球',sta:'體力',br:'變化球',sk:'特技特訓',rest:'休養'}};
 let G=null,V='home',SEL=null,BOX=null,KEY='yakyugm1',msg='';
 const R=n=>Math.floor(Math.random()*n),Q=a=>a[R(a.length)],C=(v,a=1,b=99)=>Math.max(a,Math.min(b,v)),N=(m,s)=>m+(Math.random()+Math.random()+Math.random()-1.5)*s,
 P=i=>G.pl[i],isP=p=>p.pos=='P',team=t=>G.pl.filter(p=>p&&p.t==t),
@@ -60,16 +60,20 @@ function mk(t,pos,age,q,fo){
  else{p.traj=1+R(4);for(const k of['con','eye','pow','spd','arm','def','cat'])p[k]=c(q);if(pos=='C')p.cat=C(p.cat+15)}
  while(Math.random()<.4&&p.tr.length<3){const x=R(30);if(TR[x][1]==(pos=='P'?1:0)&&!p.tr.includes(x))p.tr.push(x)}
  p.pot=Math.round(C(ovr(p)+Math.max(2,N(age<23?24:age<27?12:4,14))));p.sc=C(p.pot+R(17)-8);apt(p);caps(p);G.pl.push(p);return p}
-function init(me){
- G={me,yr:2027,rd:0,pl:[],used:[],news:[],box:[],tm:TM.map(()=>({w:0,l:0,d:0,rs:0,ra:0,rot:0,bunt:1,steal:1,int:1,lu:[],sp:[],su:[],cl:null})),phase:'draft'};
- TM.forEach((x,t)=>{[['P',24],['C',5],['I',12],['O',9]].forEach(([g,n])=>{for(let j=0;j<n;j++){const fo=(g=='P'&&j<3)||(g!='P'&&g!='C'&&j<2&&(g=='I'||j<1));let age=19+R(16),q=52;if(t==3){age=18+R(11);q=48}if(t==4){age=25+R(13);q=57}
+function genTeam(t,counts){(counts||[['P',24],['C',5],['I',12],['O',9]]).forEach(([g,n])=>{for(let j=0;j<n;j++){const fo=!counts&&((g=='P'&&j<3)||(g!='P'&&g!='C'&&j<2&&(g=='I'||j<1)));let age=19+R(16),q=52;if(t==3){age=18+R(11);q=48}if(t==4){age=25+R(13);q=57}
   const pos=g=='P'?'P':g=='C'?'C':g=='I'?['1B','2B','3B','SS'][j%4]:['LF','CF','RF'][j%3],p=mk(t,pos,fo?24+R(9):age,fo?q+8:q,fo);p.from={y:2027,t,f:1};
-  if(t==0&&g!='P')p.pow=C(p.pow+10);if(t==1&&g=='P'){p.ctl=C(p.ctl+7);p.stf=C(p.stf+7)}if(t==2&&g!='P')p.spd=C(p.spd+14)}})});
+  if(t==0&&g!='P')p.pow=C(p.pow+10);if(t==1&&g=='P'){p.ctl=C(p.ctl+7);p.stf=C(p.stf+7)}if(t==2&&g!='P')p.spd=C(p.spd+14);if(t==5&&g!='P'){p.def=C(p.def+13);p.cat=C(p.cat+11);p.arm=C(p.arm+9);p.pow=C(p.pow-6);p.con=C(p.con-3);for(const z of['def','cat','arm','pow','con'])p.cap[z]=Math.max(p.cap[z],p[z])}}})}
+/* 第6隊：只在開季前或季後加入 */
+function expand(){if(G.tm.length>=6)return;G.tm.push({w:0,l:0,d:0,rs:0,ra:0,rot:0,bunt:1,steal:1,int:1,lu:[],sp:[],su:[],cl:null,mr:[],sub:{win:1,lose:1,inn:7,df:6,bk:{},mop:null}});names();genTeam(5);if(G.phase=='season'){genTeam(5,[['P',3],['I',2],['O',1]]);auto(5)}team(5).forEach(p=>p.from={y:G.yr,t:5,ex:1});G.news.unshift(`${TM[5][0]}加入聯盟`)}
+function init(me){G=null;names();
+
+ G={me,yr:2027,rd:0,pl:[],used:[],news:[],box:[],tm:TM.map(()=>({w:0,l:0,d:0,rs:0,ra:0,rot:0,bunt:1,steal:1,int:1,lu:[],sp:[],su:[],cl:null})),phase:'draft'};names();
+ TM.forEach((x,t)=>genTeam(t));
  startDraft();V='draft'}
 function startDraft(){G.custom=0;
- const ids=[];for(let j=0;j<50;j++){const hs=Math.random()<.45;ids.push(mk(-1,j<24?'P':j<29?'C':Q(P9.slice(1)),hs?18:22+R(3),hs?36:47,false).i)}
- const order=[0,1,2,3,4].sort((a,b)=>G.tm[a].w-G.tm[b].w||Math.random()-.5);
- G.phase='draft';G.D={pool:ids,rd:1,order,pend:[0,1,2,3,4],q:[],log:[]}}
+ const ids=[];for(let j=0;j<G.tm.length*10;j++){const hs=Math.random()<.45;ids.push(mk(-1,j<G.tm.length*4.8?'P':j<G.tm.length*5.8?'C':Q(P9.slice(1)),hs?18:22+R(3),hs?36:47,false).i)}
+ const order=[...G.tm.keys()].sort((a,b)=>G.tm[a].w-G.tm[b].w||Math.random()-.5);
+ G.phase='draft';G.D={pool:ids,rd:1,order,pend:[...G.tm.keys()],q:[],log:[]}}
 const best=()=>G.D.pool.map(P).sort((a,b)=>b.sc+ovr(b)*.5-a.sc-ovr(a)*.5);
 function take(t,i,n){P(i).t=t;P(i).from={y:G.yr,t,rd:G.D.rd,n};G.D.pool=G.D.pool.filter(x=>x!=i);G.D.log.unshift(`第${G.D.rd}輪 ${TM[t][0]}：${P(i).n}（${PN[P(i).pos]}）`)}
 function draft(i){const D=G.D,me=G.me;
@@ -82,7 +86,7 @@ function draft(i){const D=G.D,me=G.me;
  run();done()}
 function nextRound(){const D=G.D;D.rd++;D.q=D.rd%2?[...D.order].reverse():[...D.order]}
 function run(){const D=G.D;while(D.rd<=6){if(!D.q.length){nextRound();continue}if(D.q[0]==G.me)return;take(D.q.shift(),Q(best().slice(0,3)).i)}
- D.pool.forEach(i=>G.pl[i]=null);trim();fill();TM.forEach((x,t)=>t==G.me&&G.custom?keepMine():auto(t));G.phase='season';V='team';G.news.unshift(`${G.yr}年球季開幕`)}
+ D.pool.forEach(i=>G.pl[i]=null);trim();fill();TM.forEach((x,t)=>t==G.me&&G.custom?keepMine():auto(t));G.phase='season';V='team';expand();G.news.unshift(`${G.yr}年球季開幕`)}
 function fill(){TM.forEach((x,t)=>{const need=(f,n,pos)=>{let k=team(t).filter(f).length;while(k++<n)(mk(t,pos(),18+R(5),42,false).from={y:G.yr,t,dv:1})};need(p=>p.pos=='C',5,()=>'C');need(p=>!isP(p),27,()=>Q(P9.slice(1)));need(isP,27,()=>'P')})}
 /* 保留玩家在選秀時排好的陣容：名單內球員升一軍，再依能力補到31人 */
 function keepMine(){const T=G.tm[G.me],a=team(G.me),up=[],add=(i,free)=>{const p=a.find(p=>p.i==i);if(p&&!up.includes(p)&&(free||(up.length<31&&okF(up,p))))up.push(p)};
@@ -111,10 +115,10 @@ estBr=(p,b)=>{const c=b[2]||7;if(!doubt(p)||(p.t==G.me&&b[1]>=c))return c;const 
 /* 現值與上限推估上下對應 */
 function abTable(p){const f=isP(p),E=k=>est(p,k),one=cells=>`<table class=ab><tr><th></th>${cells.map(c=>`<th>${c[0]}</th>`).join('')}</tr><tr><td>現值</td>${cells.map(c=>`<td>${c[1]}</td>`).join('')}</tr><tr><td>上限推估</td>${cells.map(c=>`<td>${c[2]}</td>`).join('')}</tr></table>`,
  A=k=>[LB[k],av(p,k),E(k)];
- if(!f)return one([['彈道',hl(p,'traj',p.traj),'-'],A('con'),A('eye'),A('pow')])+one([A('spd'),A('arm'),A('def'),A('cat')]);
+ if(!f)return one([['彈道',hl(p,'traj',p.traj),'-'],A('con'),A('eye'),A('pow')])+one([A('spd'),A('def'),A('arm'),A('cat')]);
  const old=p.brk?.br&&!p.br.some(b=>b[3]);
  return one([['球速',hl(p,'vel',p.vel+'km'),'-'],A('stf'),A('ctl'),A('sta')])+one(p.br.map(b=>{let v=p.t==G.me&&b[1]>=(b[2]||7)?`<b class=max>${b[1]}</b>`:b[1];if(b[3])v=`<span class=brk>${v}▲</span>`;return[b[0],v,estBr(p,b)]}))+(old?'<div><span class=brk>▲</span> 變化球曾突破上限</div>':'')}
-function mig(){G.pl.forEach(p=>{if(!p||isP(p)||p.eye!=null)return;const o=p.con*.36+p.pow*.32+p.spd*.12+p.def*.14+p.arm*.06;p.eye=Math.round(C(N((p.con+o)/2,10)));if(p.cap){const room=Math.max(2,p.cap.con-p.con);p.cap.eye=Math.round(C(p.eye+N(room,8),p.eye,99))}});G.tm.forEach(T=>T.sub=T.sub||{win:1,lose:1,inn:7,df:6,bk:{},mop:null});const all=G.pl.filter(p=>p);if(!G.used){G.used=[...new Set(all.map(p=>p.n))];const seen=new Set();all.forEach(p=>{if(seen.has(p.n))p.n=uname(p.fo);seen.add(p.n)})}
+function mig(){names();if(G.tm.length<6&&!G.tn?.[3]&&JSON.stringify(G).includes('信州若鹿'))swapName('信州若鹿','信州青嵐');G.pl.forEach(p=>{if(!p||isP(p)||p.eye!=null)return;const o=p.con*.36+p.pow*.32+p.spd*.12+p.def*.14+p.arm*.06;p.eye=Math.round(C(N((p.con+o)/2,10)));if(p.cap){const room=Math.max(2,p.cap.con-p.con);p.cap.eye=Math.round(C(p.eye+N(room,8),p.eye,99))}});G.tm.forEach(T=>T.sub=T.sub||{win:1,lose:1,inn:7,df:6,bk:{},mop:null});const all=G.pl.filter(p=>p);if(!G.used){G.used=[...new Set(all.map(p=>p.n))];const seen=new Set();all.forEach(p=>{if(seen.has(p.n))p.n=uname(p.fo);seen.add(p.n)})}
  const old=G.pl.some(p=>p&&!p.el);G.pl.forEach(p=>p&&apt(p));G.pl.forEach(p=>p&&caps(p));if(old){G.tm.forEach(T=>T.mr=[]);if(G.phase!='draft')TM.forEach((x,t)=>auto(t))}}
 function lineup(a){const u=[],l=[];for(const d of['C','SS','CF','2B','3B','RF','LF','1B','DH']){const p=a.filter(p=>!u.includes(p)).sort((x,y)=>val(y,d)-val(x,d))[0];if(p){u.push(p);l.push([p.i,d])}}
  const s=[...l].sort((a,b)=>ovr(P(b[0]))-ovr(P(a[0]))),o=[];[2,3,0,4,1,5,6,7,8].forEach((k,j)=>{if(s[j])o[k]=s[j]});return o.filter(x=>x)}
@@ -178,26 +182,30 @@ function game(h,a,farm){const H=side(h,farm),A=side(a,farm),st=p=>farm?p.f:p.s;l
   x.used.forEach(p=>p.fat=C(p.fat+3+(df(p,'o')+df(p,'ha')+df(p,'bba'))*.45,0,100))});
  if(farm)return{H,A,W,L,sv,homers};
  const d=(p,k)=>(st(p)[k]||0)-(snap.get(p)[k]||0),notes=[];
- snap.forEach((a,p)=>{const c=p.c||{},add=t=>(notes.push(`${TM[p.t][0]} ${p.n}：${t}`),G.rd<100&&/生涯|完封/.test(t)&&ev(p,t));
+ snap.forEach((a,p)=>{const c=p.c||{},add=t=>(notes.push(`${TM[p.t][0]} ${p.n}：${t}`),G.rd<days()&&/生涯|完封/.test(t)&&ev(p,t));
   for(const[k,label,marks]of isP(p)?MS.p:MS.b){const x=(c[k]||0)+(a[k]||0),y=(c[k]||0)+(st(p)[k]||0);for(const m of marks)if(x<m&&y>=m)add(m==1?'生涯首'+label:`生涯${m}${label}達成`)}
   if(isP(p)){if(d(p,'so')>=10)add(`單場${d(p,'so')}次奪三振`);if(d(p,'o')>=27&&!d(p,'er'))add('完封勝利')}else{if(d(p,'h')>=3)add(`猛打賞（${d(p,'h')}安打）`);if(d(p,'hr')>=2)add(`單場${d(p,'hr')}轟`)}});
  const lines=x=>({b:x.all.map((y,i)=>[y.p.n+(i>=9?'（替）':''),PN[y.d],...['ab','r','h','hr','rbi','bb','k','sb','e'].map(k=>d(y.p,k)),avg(st(y.p))]),p:x.used.map(p=>[p.n+(p==W&&H.r!=A.r?'（勝）':p==L&&H.r!=A.r?'（敗）':p==sv?'（S）':d(p,'hd')?'（H）':''),Math.floor(d(p,'o')/3)+'.'+d(p,'o')%3,d(p,'ha'),d(p,'so'),d(p,'bba'),d(p,'ra'),d(p,'er'),era(st(p))])});
  return{H,A,W,L,sv,homers,notes,bh:lines(H),ba:lines(A)}}
-function round(){const r=G.rd%5,pairs=[[[1,4],[2,3]],[[2,0],[3,4]],[[3,1],[4,0]],[[4,2],[0,1]],[[0,3],[1,2]]][r];let stop=false;
- for(let[h,a]of pairs){if(Math.floor(G.rd/5)%2)[h,a]=[a,h];
+const RR=[[[0,5],[1,4],[2,3]],[[5,3],[4,2],[0,1]],[[1,5],[2,0],[3,4]],[[5,4],[0,3],[1,2]],[[2,5],[3,1],[4,0]]],
+SCH=(()=>{const d=[];[3,3,3,3,2,2].forEach((len,c)=>RR.forEach(r=>{const day=r.map(([h,a])=>c%2?[a,h]:[h,a]);for(let i=0;i<len;i++)d.push(day);d.push([])}));d.pop();return d})(),
+days=()=>G.tm.length<6?100:SCH.length,
+today=n=>G.tm.length<6?[[[1,4],[2,3]],[[2,0],[3,4]],[[3,1],[4,0]],[[4,2],[0,1]],[[0,3],[1,2]]][n%5].map(([h,a])=>Math.floor(n/5)%2?[a,h]:[h,a]):SCH[n]||[];
+function round(){const pairs=today(G.rd);let stop=false;
+ for(let[h,a]of pairs){
   const g=game(h,a),th=G.tm[h],ta=G.tm[a],x=g.H.r,y=g.A.r;th.rs+=x;th.ra+=y;ta.rs+=y;ta.ra+=x;if(x>y){th.w++;ta.l++}else if(x<y){ta.w++;th.l++}else{th.d++;ta.d++}
   G.box.unshift({r:G.rd+1,h,a,x,y,hl:g.H.line,al:g.A.line,w:g.W?.n,l:g.L?.n,s:g.sv?.n,hr:g.homers,id:G.gid=(G.gid||0)+1,bh:g.bh,ba:g.ba,ms:g.notes});g.notes.forEach(t=>{if((h==G.me||a==G.me)&&/生涯/.test(t))G.news.unshift(`第${G.rd+1}節 ${t}`)});
   game(h,a,true)}
  let n1=0,n2=0;G.box=G.box.filter(b=>b.h==G.me||b.a==G.me?n1++<80:n2++<20);G.rd++;
  for(const p of G.pl){if(!p||p.t<0)continue;
   if(p.inj){p.inj--;if(!p.inj&&p.t==G.me){G.news.unshift(`第${G.rd}節 ${p.n} 傷癒歸隊（目前在二軍或原位置，請確認陣容）`);stop=true}continue}
-  p.fat=C(p.fat-2,0,100);
+  p.fat=C(p.fat-(pairs.length?2:5),0,100);
   const risk=.0009*(1+p.fat/40)*Math.max(.3,1+p.tr.reduce((m,x)=>m+(TR[x][3]=='inj'?TR[x][4]:0),0))*(1+G.tm[p.t].int*.3);
   if(Math.random()<risk){p.inj=5+R(20);p.up=0;if(p.inj>=18)ev(p,`因傷缺陣${p.inj}節`);if(p.t==G.me){G.news.unshift(`第${G.rd}節 ${p.n} 受傷，需休 ${p.inj} 節`);stop=true}}
   if(G.rd%4==0){const was=maxed(p,p.tn);train(p);if(!was&&maxed(p,p.tn)){stop=true;if(!(p.wall||{})[p.tn]){(p.wall=p.wall||{})[p.tn]=1;(t=>G.grow?.[0]?.includes(p.n)?G.grow[0]+='｜'+t:note(`${p.n} ${t}`))(`遇到瓶頸：${LB[p.tn]}訓練已無效果`)}}}}
  if(G.rd%4==0)TM.forEach((x,t)=>t!=G.me&&auto(t));
- if(G.rd>=100)post();return stop}
-const LB={hit:'打擊綜合',fld:'守備綜合',vs:'球威強化',tec:'投球技術',auto:'均衡',br:'變化球',sk:'特技特訓',traj:'彈道',vel:'球速',stf:'球威',ctl:'控球',sta:'體力',con:'打擊',eye:'選球',pow:'力量',spd:'走力',arm:'臂力',def:'守備',cat:'捕球'};
+ if(G.rd>=days())post();return stop}
+const LB={hit:'打擊綜合',fld:'守備綜合',vs:'球威強化',tec:'投球技術',auto:'均衡',br:'變化球',sk:'特技特訓',traj:'彈道',vel:'球速',stf:'球威',ctl:'控球',sta:'體力',con:'打擊',eye:'選球',pow:'力量',spd:'走力',def:'守備',arm:'臂力',cat:'捕球'};
 const KEY2={球速:'vel',球威:'stf',控球:'ctl',體力:'sta',變化:'br',彈道:'traj',打擊:'con',選球:'eye',力量:'pow',走力:'spd',臂力:'arm',守備:'def',捕球:'cat'},
 maxed=(p,k)=>p.t==G.me&&!!p.cap&&(k=='auto'||COMBO[k]?members(p,k).every(x=>maxed(p,x)):k=='sk'?p.tr.length>=5&&!p.tr.some(isBad):k=='br'?p.br.every(b=>b[1]>=(b[2]||7)):p[k]>=p.cap[k]),hl=(p,k,h)=>{const x=maxed(p,k)?`<b class=max>${h}</b>`:h;return(p.brk||{})[k]?`<span class=brk>${x}▲</span>`:x},av=(p,k)=>hl(p,k,ab(p[k]));
 function note(t){G.grow=[`${G.yr}年第${G.rd}節　${t}`,...(G.grow||[])].slice(0,120);G.gc=(G.gc||0)+1}
@@ -214,7 +222,7 @@ function train(p){const it=G.tm[p.t].int,m=p.tn;if(m=='rest'){p.fat=C(p.fat-20,0
  if(m=='sk'){const bad=p.tr.filter(isBad);if(bad.length){const x=Q(bad);if(Math.random()<rate*(TR[x][3]=='inj'?.006:.04)){p.tr=p.tr.filter(y=>y!=x);ev(p,`克服「${TR[x][0]}」`);if(p.t==G.me)note(`★ ${p.n} 克服了「${TR[x][0]}」`);return}}if(Math.random()<rate*.08&&p.tr.length<5){const c=TR.map((x,i)=>i).filter(i=>TR[i][1]==+isP(p)&&TR[i][4]>0&&!['inj'].includes(TR[i][3])&&!p.tr.includes(i));const i=Q(c);p.tr.push(i);if(p.t==G.me)G.news.unshift(`第${G.rd}節 ${p.n} 習得特技「${TR[i][0]}」`),note(`★ ${p.n} 習得特技「${TR[i][0]}」`)}return}
  const keys=isP(p)?['vel','stf','ctl','sta','br']:['con','eye','pow','spd','arm','def','cat'],pool=m=='auto'||COMBO[m]?members(p,m):null,k=pool?Q(pool.filter(x=>!maxed(p,x)))||pool[0]:m;
  if(Math.random()<rate*(m=='auto'?1:COMBO[m]?1.3:m=='traj'?.2:1.6)*(['br','vel','traj'].includes(k)?1:GS[gr(p[k])])){if(k!='br'&&p[k]>=p.cap[k]){if(Math.random()<.02)awaken(p,k);return}if(k=='br'){const open=p.br.filter(x=>x[1]<(x[2]||7)),b=Q(open.length?open:p.br),v=b[1];if(v>=(b[2]||7)){if(Math.random()<.02)awaken(p,'br');return}if(Math.random()<.4)b[1]=C(v+1,1,b[2]||7);if(p.t==G.me&&b[1]>v)note(`${p.n} ${b[0]} ${v}→${b[1]}${b[1]>=(b[2]||7)?'（練滿）':''}`)}else{const v=p[k];p[k]=C(v+1,1,k=='vel'?165:k=='traj'?4:99);if(p.t==G.me&&p[k]>v){const up=k!='vel'&&gr(p[k])!=gr(v);note(`${up?'★ ':''}${p.n} ${LB[k]} ${v}→${p[k]}${up?`（升為${gr(p[k])}）`:''}${p[k]>=p.cap[k]?'（練滿）':''}`)}}}}
-const rank=()=>[0,1,2,3,4].sort((a,b)=>pct(b)-pct(a)||G.tm[b].rs-G.tm[b].ra-G.tm[a].rs+G.tm[a].ra),pct=t=>G.tm[t].w/(G.tm[t].w+G.tm[t].l||1);
+const rank=()=>[...G.tm.keys()].sort((a,b)=>pct(b)-pct(a)||G.tm[b].rs-G.tm[b].ra-G.tm[a].rs+G.tm[a].ra),pct=t=>G.tm[t].w/(G.tm[t].w+G.tm[t].l||1);
 function series(hi,lo,need,adv){let a=adv,b=0,n=0;const save=JSON.stringify(G.pl.map(p=>p&&[p.s,p.f]));while(a<need&&b<need&&n<need*2-1-adv){G.rd++;const g=game(hi,lo);n++;if(g.H.r>g.A.r)a++;else if(g.H.r<g.A.r)b++}
  JSON.parse(save).forEach((x,i)=>x&&([G.pl[i].s,G.pl[i].f]=x));return{w:a>=b?hi:lo,t:`${TM[hi][0]} ${a}－${b} ${TM[lo][0]}`}}
 const ev=(p,t)=>{p.ev=p.ev||[];if(!(/生涯/.test(t)&&p.ev.some(x=>x.endsWith(t))))p.ev.push(`${G.yr}年${t}`)};
@@ -235,11 +243,11 @@ function honors(ch){const all=G.pl.filter(p=>p&&p.t>=0&&p.s.g),give=(p,a)=>{(p.a
 const RC={h:'安打',hr:'全壘打',rbi:'打點',sb:'盜壘',w:'勝投',sv:'救援',so:'奪三振'};
 const FW='SS SS SS SS SS 2B 2B 2B 2B 2B 3B 3B 3B 1B 1B P P CF CF CF CF LF LF LF RF RF RF C'.split(' ');
 function archive(p,how){const v=k=>((p.c||{})[k]||0)+(p.s[k]||0);if(!v('g'))return;const mine=p.t==G.me;const major=(p.aw||[]).filter(a=>a[0]!='聯盟總冠軍').length,star=major>=2||v('h')>=500||v('hr')>=100||v('w')>=50||v('sv')>=80||v('so')>=500;
- if(star||mine)(star?(G.hof=G.hof||[]):(G.pend=G.pend||[])).push({n:p.n,y:G.yr,a:p.a,t:p.t,how,star,bio:bio(p,1),rec:{pos:p.pos,ys:p.ys,c:Object.fromEntries([...new Set([...Object.keys(p.c||{}),...Object.keys(p.s)])].filter(k=>k[0]!='F').map(k=>[k,((p.c||{})[k]||0)+(p.s[k]||0)])),s:{}}})}
+ if(star||mine)(star?(G.hof=G.hof||[]):(G.pend=G.pend||[])).push({n:p.n,y:G.yr,a:p.a,t:p.t,how,star,face:p.face||p.n,bio:bio(p,1),rec:{pos:p.pos,ys:p.ys,c:Object.fromEntries([...new Set([...Object.keys(p.c||{}),...Object.keys(p.s)])].filter(k=>k[0]!='F').map(k=>[k,((p.c||{})[k]||0)+(p.s[k]||0)])),s:{}}})}
 function ceremony(i,yes){const x=G.pend.splice(i,1)[0];if(yes){(G.hof=G.hof||[]).push(x);G.news.unshift(`球團為 ${x.n} 舉辦引退儀式`)}done()}
 const pending=()=>(G.pend||[]).length?`<h3>待決定的引退儀式</h3>`+G.pend.map((x,i)=>`<details><summary><b>${x.n}</b>　${x.how}（${x.a}歲）</summary><p>${x.bio}</p></details><div class=row>${btn('舉辦並列入',`ceremony(${i},1)`)}${btn('不列入',`ceremony(${i},0)`)}</div>`).join(''):'';
 let HF=1;
-const hofView=()=>{const l=(G.hof||[]).filter(x=>!HF||x.star).reverse();return pending()+`<div class=row>${btn('名人堂','HF=1;draw()',HF)}${btn('引退／離隊球員','HF=0;draw()',!HF)}</div><p>名人堂：個人獎項 2 座以上，或生涯 500 安、100 轟、50 勝、80 救援、500 奪三振任一。</p>`+(l.map(x=>`<details><summary><b>${x.n}</b>　${TM[x.t][0]}　${x.y}年${x.how}（${x.a}歲）${x.star?' ★':''}</summary>${face(x.n,x.t,x.a)}<p>${x.bio}</p>${x.rec?yearTable(x.rec):''}</details>`).join('')||'目前還沒有球員')};
+const hofView=()=>{const l=(G.hof||[]).filter(x=>!HF||x.star).reverse();return pending()+`<div class=row>${btn('名人堂','HF=1;draw()',HF)}${btn('引退／離隊球員','HF=0;draw()',!HF)}</div><p>名人堂：個人獎項 2 座以上，或生涯 500 安、100 轟、50 勝、80 救援、500 奪三振任一。</p>`+(l.map(x=>`<details><summary><b>${x.n}</b>　${TM[x.t][0]}　${x.y}年${x.how}（${x.a}歲）${x.star?' ★':''}</summary>${face(x.face||x.n,x.t,x.a)}<p>${x.bio}</p>${x.rec?yearTable(x.rec):''}</details>`).join('')||'目前還沒有球員')};
 let FD={g:0,t:null,far:0,pos:'',col:'局數',dir:-1};
 function fieldView(){const t=FD.t??G.me,PS=['P',...P9],nmP=d=>d=='P'?'投':d=='if'?'內野':d=='of'?'外野':PN[d],row=(st,ds)=>ds.reduce((r,d)=>{['o','p','a','e'].forEach((k,i)=>r[i]+=st['F'+k+d]||0);return r},[0,0,0,0]),ds=FD.pos?GRP[FD.pos]||[FD.pos]:PS,all=G.pl.filter(p=>p&&p.t>=0),S=p=>FD.far?p.f:p.s;
  let a=[];if(FD.g)a=TM.map((x,i)=>{const r=[0,0,0,0];all.filter(p=>p.t==i).forEach(p=>row(S(p),ds).forEach((v,j)=>r[j]+=v));if(!FD.pos){const o=all.filter(p=>p.t==i).reduce((n,p)=>n+row(S(p),['P'])[0],0);r[0]=o}return[x[0],FD.pos?nmP(FD.pos):'全隊',r]});
@@ -258,14 +266,14 @@ function YC(pit,adv){const n=(l,k,d=1,f=x=>x)=>[l,s=>s[k],f,d,0],r=(l,fn,f,d=1)=
 let YA=0;
 function yearTable(p){const pit=+isP(p),C=YC(pit,YA),ys=p.ys||[],tot={};for(const o of[p.c||{},p.s])for(const k in o)tot[k]=(tot[k]||0)+o[k];
  const row=(l,t,o,y,cls='')=>`<tr class="${cls}"><td>${l}</td><td>${t}</td>${C.map(([n,fn,f,d,rate])=>{const v=fn(Z(o)),b=y&&G.best?.[y]?.[pit+n],top=b!=null&&v===b&&v!==0&&(!rate||(pit?(o.o||0)>=240:(o.pa||0)>=248))||(b===0&&v===0&&d<0&&(o.o||0)>=240);return`<td>${v==null?'-':top?`<span class=best>${f(v)}</span>`:f(v)}</td>`}).join('')}</tr>`;
- let h=ys.map(([y,t,o])=>row(y,TM[t][0].slice(2),o,y)).join('');if(p.s.g&&!ys.some(x=>x[0]==G.yr))h+=row(G.yr+'（進行中）',TM[p.t]?TM[p.t][0].slice(2):'-',p.s);
+ let h=ys.map(([y,t,o])=>row(y,short(t),o,y)).join('');if(p.s.g&&!ys.some(x=>x[0]==G.yr))h+=row(G.yr+'（進行中）',TM[p.t]?short(p.t):'-',p.s);
  const teams=new Set(ys.map(x=>x[1]));if(p.s.g&&p.t>=0)teams.add(p.t);
- return`<div class=w><table><tr><th>年度</th><th>球隊</th>${C.map(c=>`<th>${c[0]}</th>`).join('')}</tr>${h}${row('生涯',teams.size>1?teams.size+'隊':teams.size?TM[[...teams][0]][0].slice(2):'-',tot,0,'tot')}</table></div>`}
+ return`<div class=w><table><tr><th>年度</th><th>球隊</th>${C.map(c=>`<th>${c[0]}</th>`).join('')}</tr>${h}${row('生涯',teams.size>1?teams.size+'隊':teams.size?short([...teams][0]):'-',tot,0,'tot')}</table></div>`}
 const yearBlock=p=>`<h3>歷年成績</h3><div class=row>${btn('傳統','YA=0;draw()',!YA)}${btn('進階','YA=1;draw()',YA)}<span><span class=best>紅字</span>＝該季聯盟最佳</span></div>${yearTable(p)}`;
 function bio(p,old){const f=p.from,P1=isP(p),tags=P1?[p.vel>=150&&'火球型',p.ctl>=70&&'精密控球型',brs(p)>=10&&'變化球多彩的',p.sta>=70&&'耐投型']:[p.pow>=70&&'長砲型',p.con>=70&&'巧打型',p.spd>=75&&'快腿型',p.def>=70&&'守備名手型'],
  type=(tags.filter(x=>x).slice(0,2).join('、')||(p.a<23?'尚在磨練的':'均衡型'))+(P1?p.ro.map(r=>RN[r]).join('／')+'投手':{C:'捕手','1B':'一壘手','2B':'二壘手','3B':'三壘手',SS:'游擊手',LF:'左外野手',CF:'中外野手',RF:'右外野手'}[p.pos]);
  let h=`${p.n}是${type}${p.tr.length?`，以「${p.tr.slice(0,2).map(x=>TR[x][0]).join('」「')}」為人所知`:''}。`;
- h+=!f?'早年的入團經過沒有留下紀錄。':f.f?`${f.y}年聯盟創立時即效力${TM[f.t][0]}，是創隊元老。`:f.dv?`${f.y}年以育成補強身分加入${TM[f.t][0]}，從底層起步。`:`${f.y}年選秀第${f.rd}輪${f.n>1?`，經${f.n}隊競合抽籤後`:''}加入${TM[f.t][0]}。`;
+ h+=!f?'早年的入團經過沒有留下紀錄。':f.ex?`${f.y}年球團加盟聯盟時即效力${TM[f.t][0]}，是建隊元老。`:f.f?`${f.y}年聯盟創立時即效力${TM[f.t][0]}，是創隊元老。`:f.dv?`${f.y}年以育成補強身分加入${TM[f.t][0]}，從底層起步。`:`${f.y}年選秀第${f.rd}輪${f.n>1?`，經${f.n}隊競合抽籤後`:''}加入${TM[f.t][0]}。`;
  h+=`<br>${career(p)}。`;
  const H=p.h||[];if(H.length){const b=[...H].sort((x,y)=>P1?(y[3]*10+y[5]*6+y[6]/5)-(x[3]*10+x[5]*6+x[6]/5):(y[3]+y[4]*4+y[5])-(x[3]+x[4]*4+x[5]))[0];h+=`<br>代表球季是${b[0]}年：${P1?`${b[2]}場 ${b[3]}勝${b[4]}敗 ${b[5]}救援、${b[6]}次三振、防禦率${b[7]}`:`打擊率${b[7]}、${b[3]}安打、${b[4]}轟、${b[5]}打點、${b[6]}盜`}。`}
  const aw={};(p.aw||[]).forEach(([a,y])=>(aw[a]=aw[a]||[]).push(y));const al=Object.entries(aw).map(([a,y])=>`${a}${y.length>1?` ${y.length}次`:''}（${y.join('、')}）`);if(al.length)h+=`<br>榮譽：${al.join('、')}。`;
@@ -278,7 +286,7 @@ function offseason(){for(const p of G.pl){if(!p||p.t<0)continue;p.a++;const peak
   p.c=p.c||{};for(const k in p.s)p.c[k]=(p.c[k]||0)+p.s[k];p.s=S0();p.f=S0();if(p.t==G.me){const c=keys.filter(k=>p[k]!=before[k]).map(k=>`${LB[k]} ${before[k]}→${p[k]}`);if(c.length)note(`季後 ${p.n}：${c.join('、')}`)}
   delete p.keep;p.fat=p.inj=p.up=0;p.dr=-99;p.last=-9;
   if(p.a>33&&Math.random()<(p.a-33)*.12+(ovr(p)<45?.3:0)){if(p.t==G.me)G.news.unshift(`${p.n}（${p.a}歲）引退`);archive(p,'引退');G.pl[p.i]=null}}
- G.pl.forEach((p,i)=>{if(p&&p.t==-9)G.pl[i]=null});startDraft();G.tm.forEach(T=>Object.assign(T,{w:0,l:0,d:0,rs:0,ra:0}));G.yr++;G.rd=0;G.box=[];V='draft';done()}
+ G.pl.forEach((p,i)=>{if(p&&p.t==-9)G.pl[i]=null});expand();startDraft();G.tm.forEach(T=>Object.assign(T,{w:0,l:0,d:0,rs:0,ra:0}));G.yr++;G.rd=0;G.box=[];V='draft';done()}
 function fullCheck(n){const list=team(G.me).filter(p=>p.tn!='rest'&&maxed(p,p.tn));if(!list.length)return false;
  const d=el('position:fixed;inset:0;z-index:20;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px',`<div style="background:var(--card);color:var(--ink);padding:16px;border-radius:8px;width:100%;max-width:340px;max-height:75vh;overflow:auto"><p><b>${list.length} 名選手的訓練項目已練滿，確定要繼續嗎？</b></p>${list.map(p=>`<div class=row>${p.n}（${LB[p.tn]}已滿）<select data-i=${p.i}>${Object.entries(MENU[+isP(p)]).map(([k,v])=>opt(k,v+(maxed(p,k)?'（已滿）':''),p.tn==k)).join('')}</select></div>`).join('')}<div class=row><button>取消</button><button>全部改均衡</button><button class=on>套用並推進</button></div></div>`),b=d.querySelectorAll('button'),sels=d.querySelectorAll('select');
  const go=all=>{sels.forEach(x=>{if(x.dataset)P(+x.dataset.i).tn=all?'auto':x.value});d.remove();done();sim(n,true)};
@@ -290,7 +298,7 @@ function openCheck(){if(G.rd)return false;const u=team(G.me).filter(p=>p.up),fp=
 function alts(lu,k){const[i,d]=lu[k],inl=lu.map(x=>x[0]),v=q=>ovr(q)-q.fat*.3,bn=team(P(i).t).filter(q=>!isP(q)&&q.up&&!q.inj&&!inl.includes(q.i)).sort((a,b)=>v(b)-v(a)),out=[];
  for(const q of bn){if(!fit(q,d)){out.push({q,n:l=>l[k]=[q.i,d]});continue}
   const j=lu.findIndex(([zi,zd],j)=>j!=k&&zd!='DH'&&zi!=null&&!fit(P(zi),d)&&!fit(q,zd));if(j>=0){const[zi,zd]=lu[j];out.push({q,z:P(zi),n:l=>{l[k]=[q.i,zd];l[j]=[zi,d]}})}}return out}
-function tiredCheck(){const T=G.tm[G.me];if(G.noWarn||G.phase!='season'||G.rd%5==G.me)return false;
+function tiredCheck(){const T=G.tm[G.me];if(G.noWarn||G.phase!='season'||!today(G.rd).some(x=>x.includes(G.me)))return false;
  const list=T.lu.map((x,k)=>k).filter(k=>{const p=T.lu[k][0]==null?null:P(T.lu[k][0]);return p&&p.t==G.me&&p.up&&!p.inj&&p.fat>=60});if(!list.length)return false;
  const A=list.map(k=>alts(T.lu,k)),box=el('position:fixed;inset:0;z-index:20;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px',`<div style="background:var(--card);color:var(--ink);padding:16px;border-radius:8px;width:100%;max-width:340px;max-height:75vh;overflow:auto"><p><b>先發球員疲勞過高</b></p><p>換人只影響本場。</p>${list.map((k,n)=>{const p=P(T.lu[k][0]);return`<p>${k+1}棒 ${PN[T.lu[k][1]]} ${p.n}（疲勞 ${Math.round(p.fat)}）<br><select>${opt('','仍然先發',1)}${A[n].map((a,m)=>opt(m,`換 ${a.q.n}（疲勞 ${Math.round(a.q.fat)}）${a.z?`，${a.z.n}移防`:''}`)).join('')}</select></p>`}).join('')}<div class=row><button>取消</button><button class=on>開始比賽</button></div></div>`),b=box.querySelectorAll('button'),sels=box.querySelectorAll('select');
  b[0].onclick=()=>box.remove();b[1].onclick=()=>{const tmp=T.lu.map(x=>[...x]);list.forEach((k,n)=>{const v=sels[n].value;if(v==='')return;const a=alts(tmp,k).find(a=>a.q==A[n][+v].q);if(a)a.n(tmp)});box.remove();G.tmp=tmp;G.manual=1;sim(1,true)};return true}
@@ -306,20 +314,20 @@ const GRP={if:['1B','2B','3B','SS'],of:['LF','CF','RF']};
 const V1=(l,f,d=f)=>[l,f,d],kind=()=>!F.pos?'a':F.pos=='pit'||F.pos[0]=='p'?'p':'b',
 match=p=>{const v=F.pos;return!v||(v=='bat'?!isP(p):v=='pit'?isP(p):v[0]=='p'?isP(p)&&p.ro.includes(v[1]):!isP(p)&&(GRP[v]||[v]).some(d=>p.el.includes(d)))};
 function cols(){const k=kind(),side=(isp,l,f,d=ab)=>V1(l,p=>isP(p)==isp?f(p):-1,p=>isP(p)==isp?hl(p,KEY2[l],d(f(p))):'-'),P1=(l,f,d=v=>v)=>side(true,l,f,d),B=(l,f,d)=>side(false,l,f,d);
- const pc=[P1('球速',p=>p.vel),P1('球威',p=>p.stf,ab),P1('控球',p=>p.ctl,ab),P1('體力',p=>p.sta,ab),P1('變化',brs)],bc=[B('彈道',p=>p.traj,v=>v),B('打擊',p=>p.con),B('選球',p=>p.eye),B('力量',p=>p.pow),B('走力',p=>p.spd),B('臂力',p=>p.arm),B('守備',p=>p.def),B('捕球',p=>p.cat)];
+ const pc=[P1('球速',p=>p.vel),P1('球威',p=>p.stf,ab),P1('控球',p=>p.ctl,ab),P1('體力',p=>p.sta,ab),P1('變化',brs)],bc=[B('彈道',p=>p.traj,v=>v),B('打擊',p=>p.con),B('選球',p=>p.eye),B('力量',p=>p.pow),B('走力',p=>p.spd),B('守備',p=>p.def),B('臂力',p=>p.arm),B('捕球',p=>p.cat)];
  const ps=[V1('防禦率',p=>isP(p)&&p.s.o?p.s.er*27/p.s.o:99,p=>isP(p)?era(p.s):'-'),P1('勝',p=>p.s.w),P1('救援',p=>p.s.sv)],bs=[B('打率',p=>p.s.ab?p.s.h/p.s.ab:0,v=>v?v.toFixed(3).slice(1):'-'),B('轟',p=>p.s.hr,v=>v),B('打點',p=>p.s.rbi,v=>v)];
  return[V1('齡',p=>p.a),V1('守位／適性',pos),V1('總評',ovr),V1('潛力',p=>p.sc,p=>gr(p.sc)),V1('特技',tx,txc),...(k!='p'?bc:[]),...(k!='b'?pc:[]),...(k!='p'?bs:[]),...(k!='b'?ps:[])]}
 function list(){const d=V=='draft',t=F.t??G.me,c=cols(),x=c.find(y=>y[0]==F.col)||c.find(y=>y[0]=='總評');
  const a=(d?G.D.pool.map(P):G.pl.filter(p=>p&&p.t>=0&&(t=='all'||p.t==t)&&(F.u=='all'||p.up==F.u))).filter(p=>match(p)&&p.n.includes(F.q.trim()));
  a.sort((p,q)=>{const m=x[1](p),n=x[1](q);return(typeof m=='string'?m.localeCompare(n):m-n)*F.dir});
- document.getElementById('tb').innerHTML=`<div>共 ${a.length} 人</div><div class=w><table><tr>${d?'<th></th>':''}<th>球員</th>${d?'':'<th>隊／軍</th>'}${c.map(y=>`<th onclick="sortBy('${y[0]}')">${y[0]}${y===x?F.dir<0?'▼':'▲':''}</th>`).join('')}</tr>${a.map(p=>`<tr>${d?`<td>${btn('指名',`draft(${p.i})`)}</td>`:''}<td>${nm(p)}</td>${d?'':`<td>${TM[p.t][0].slice(2)}${p.up?'一':'二'}</td>`}${c.map(y=>`<td>${y[2](p)}</td>`).join('')}</tr>`).join('')}</table></div>`}
+ document.getElementById('tb').innerHTML=`<div>共 ${a.length} 人</div><div class=w><table><tr>${d?'<th></th>':''}<th>球員</th>${d?'':'<th>隊／軍</th>'}${c.map(y=>`<th onclick="sortBy('${y[0]}')">${y[0]}${y===x?F.dir<0?'▼':'▲':''}</th>`).join('')}</tr>${a.map(p=>`<tr>${d?`<td>${btn('指名',`draft(${p.i})`)}</td>`:''}<td>${nm(p)}</td>${d?'':`<td>${short(p.t)}${p.up?'一':'二'}</td>`}${c.map(y=>`<td>${y[2](p)}</td>`).join('')}</tr>`).join('')}</table></div>`}
 function sortBy(c){F.dir=F.col==c?-F.dir:-1;F.col=c;list()}
 function filters(){const sel=(k,o)=>`<select onchange="F.${k}=this.value;draw()">${o.map(([v,l])=>`<option value="${v}" ${String(F[k]??G.me)==v?'selected':''}>${l}</option>`).join('')}</select>`;
  return`<div class=row>${V=='draft'?'':sel('t',[...TM.map((x,i)=>[i,x[0]]),['all','全聯盟']])+sel('u',[['all','一＋二軍'],[1,'一軍'],[0,'二軍']])}${sel('pos',[['','全部球員'],['bat','全部野手'],['if','守位：內野'],['of','守位：外野'],...P9.map(d=>[d,'守位：'+PN[d]]),['pit','全部投手'],...Object.entries(RN).map(([k,v])=>['p'+k,'適性：'+v])])}<input placeholder="搜尋姓名" value="${F.q}" oninput="F.q=this.value;list()"></div><div id=tb></div>`}
 let AV={on:1,cap:0};try{AV=Object.assign(AV,JSON.parse(localStorage.getItem('yakyuav')))}catch(e){}
 function setAV(k){AV[k]=AV[k]?0:1;try{localStorage.setItem('yakyuav',JSON.stringify(AV))}catch(e){}draw()}
 /* 球衣、副色、紋路 */
-const KIT=[['#f2c200','#1b2350','M24 96l8-13h-5l7-10'],['#c8202f','#ffffff','M10 112q10-6 20 0M70 112q10-6 20 0'],['#e8ebf0','#3b5b92','M22 99v21M31 94v26M69 94v26M78 99v21'],['#b98a5a','#f6ecd8','M14 106L34 94M86 106L66 94'],['#19191c','#d8b45a','M20 100v20M80 100v20']];
+const KIT=[['#f2c200','#1b2350','M24 96l8-13h-5l7-10'],['#c8202f','#ffffff','M10 112q10-6 20 0M70 112q10-6 20 0'],['#e8ebf0','#3b5b92','M22 99v21M31 94v26M69 94v26M78 99v21'],['#7ec8e8','#ffffff','M14 106L34 94M86 106L66 94'],['#19191c','#d8b45a','M20 100v20M80 100v20'],['#b98a5a','#f6ecd8','M12 104h22M66 104h22M12 112h22M66 112h22']];
 function face(n,t,age){if(!AV.on)return'';let h=2166136261;for(const c of n)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
  const r=k=>{h=(Math.imul(h^(h>>>15),2246822519)+374761393)>>>0;return((h^(h>>>13))>>>0)%k},pk=a=>a[r(a.length)],fo=n.includes('・'),o='#2a1d22',
  pa=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,ln=(d,c,w)=>pa(d,'none',`stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`),
@@ -345,7 +353,7 @@ function face(n,t,age){if(!AV.on)return'';let h=2166136261;for(const c of n)h=Ma
  if(band&&!AV.cap)s+=ln(`M${L} 36Q50 28 ${R} 36`,k[1],4);
  return`<svg viewBox="0 0 100 120" style="width:140px;border-radius:10px;display:block" role="img" aria-label="${n}">${s}</svg>`}
 function card(p){const s=p.s,T=p.t==G.me,f=isP(p);
- return`<div class=row>${btn('關閉','SEL=null;draw()')}</div>${face(p.n,p.t,p.a)}<div class=row>${AV.on?btn(AV.cap?'改為不戴帽':'改為戴帽',"setAV('cap')"):''}${btn(AV.on?'不顯示照片':'顯示照片',"setAV('on')")}</div><p><b class=max>橘色</b> 表示已練到上限${Object.keys(p.brk||{}).length?'，<span class=brk>▲</span> 表示突破過上限':''}</p><h3>${p.n}　${pos(p)}　${p.a}歲　${p.lh?'左':'右'}${f?'投':'打'}</h3>
+ return`<div class=row>${btn('關閉','SEL=null;draw()')}${btn('改名',`ren(0,${p.i})`)}</div>${face(p.face||p.n,p.t,p.a)}<div class=row>${AV.on?btn(AV.cap?'改為不戴帽':'改為戴帽',"setAV('cap')"):''}${btn(AV.on?'不顯示照片':'顯示照片',"setAV('on')")}</div><p><b class=max>橘色</b> 表示已練到上限${Object.keys(p.brk||{}).length?'，<span class=brk>▲</span> 表示突破過上限':''}</p><h3>${p.n}　${pos(p)}　${p.a}歲　${p.lh?'左':'右'}${f?'投':'打'}</h3>
  ${abTable(p)}
  <p>特技（<span class=good>綠</span>有利／<span class=bad>紅</span>不利）：${txc(p)}<br>球探潛力評價：${gr(p.sc)}　疲勞 ${Math.round(p.fat)}　${p.inj?'受傷 '+p.inj+' 節':''}</p>
  <p>${f?`一軍 ${s.g}場 ${s.w}勝${s.l}敗 ${s.sv}S ${s.hd}H ${ip(s)}局 ${s.so}K 防禦率 ${era(s)}<br>二軍 ${p.f.w}勝${p.f.l}敗 防禦率 ${era(p.f)}`:`一軍 ${s.g}場 打率 ${avg(s)} ${s.h}安 ${s.hr}轟 ${s.rbi}打點 ${s.bb}保送 ${s.sb}盜<br>二軍 打率 ${avg(p.f)} ${p.f.hr}轟`}</p>
@@ -437,39 +445,51 @@ function dataView(){const t=D2.t??G.me,far=D2.far,car=D2.car&&!far&&!D2.g,v=k=>p
  a.sort((p,q)=>((x[1](p[1])??-1e9)-(x[1](q[1])??-1e9))*D2.dir);
  const sel=(k,o)=>`<select onchange="D2.${k}=this.value=='all'?'all':isNaN(this.value)?this.value:+this.value;draw()">${o.map(([v,l])=>opt(v,l,String(D2[k]??G.me)==v)).join('')}</select>`;
  return`<div class=row>${sel('g',[[0,'個人'],[1,'團隊']])}${sel('k',[['b','打者'],['p','投手']])}${sel('adv',[[0,'傳統數據'],[1,'進階數據']])}${D2.g?'':sel('t',[...TM.map((q,i)=>[i,q[0]]),['all','全聯盟']])}${sel('far',[[0,'一軍'],[1,'二軍']])}${far||D2.g?'':sel('car',[[0,'本季'],[1,'生涯']])}</div>`+tbl([D2.g?'球隊':'球員',...C0.map(y=>`<span onclick="D2.dir=D2.col=='${y[0]}'?-D2.dir:-1;D2.col='${y[0]}';draw()">${y[0]}${D2.col==y[0]?D2.dir<0?'▼':'▲':''}</span>`)],a.map(([p,s])=>[D2.g?p:nm(p),...C0.map(y=>y[2](y[1](s)))]))}
-function draw(){const m=document.getElementById('m'),nav=document.getElementById('nav'),st=document.getElementById('st');
+const DEF=TM.map(x=>[...x]),names=()=>{const n=G?.tm?G.tm.length:DEF.length;TM.length=0;for(let i=0;i<n;i++)TM.push([G?.tn?.[i]||DEF[i][0],DEF[i][1]])},short=t=>G.abbr?.[t]||TM[t][0].slice(-2);
+/* 把存檔內所有舊名換成新名，避開包含舊名的較長姓名 */
+function swapName(old,nu){const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),list=[...(G.used||[]),...TM.map(x=>x[0])].filter(n=>n!=old&&n.includes(old)).concat(old).sort((a,b)=>b.length-a.length),re=new RegExp('('+list.map(esc).join('|')+')');
+ const walk=o=>{for(const k in o){const v=o[k];if(typeof v=='string'){if(k!='face'&&k!='orig'&&v.includes(old))o[k]=v.split(re).map(x=>x===old?nu:x).join('')}else if(v&&typeof v=='object')walk(v)}};walk(G)}
+function ren(team,i){const p=team?null:P(i),cur=team?TM[i][0]:p.n,orig=team?DEF[i][0]:p.orig||cur,
+ d=el('position:fixed;inset:0;z-index:20;background:#0009;display:flex;align-items:center;justify-content:center;padding:20px',`<div style="background:var(--card);color:var(--ink);padding:18px;border-radius:8px;max-width:320px"><p><b>${team?'球隊':'球員'}改名</b></p><p>名稱 <input maxlength=10 value="${cur}"></p>${team?`<p>簡稱 <input maxlength=2 value="${short(i)}"></p>`:''}<p class=bad></p><div class=row><button>取消</button><button>恢復原名</button><button class=on>確定</button></div></div>`),inp=d.querySelectorAll('input'),b=d.querySelectorAll('button'),err=d.querySelectorAll('p.bad')[0];
+ const apply=(nu,ab)=>{if(!nu||/[<>"'`&\\]/.test(nu)){err.textContent='名稱不可空白或含特殊符號';return}
+  if(nu!=cur){if(TM.some(x=>x[0]==nu)||(!team&&nu!=orig&&G.used.includes(nu))||(!team&&G.pl.some(q=>q&&q.n==nu))){err.textContent='這個名稱已被使用';return}
+   if(!team){p.orig=orig;p.face=p.face||orig}swapName(cur,nu);if(team)(G.tn=G.tn||[])[i]=nu;else if(!G.used.includes(orig))G.used.push(orig)}
+  if(team)(G.abbr=G.abbr||[])[i]=ab;names();d.remove();done()};
+ b[0].onclick=()=>d.remove();b[1].onclick=()=>apply(orig,team?orig.slice(-2):'');b[2].onclick=()=>apply(inp[0].value.trim(),team?inp[1].value.trim().replace(/[<>"'`&\\]/g,''):'')}
+function draw(){names();const m=document.getElementById('m'),nav=document.getElementById('nav'),st=document.getElementById('st');
  if(!G){st.textContent='';nav.innerHTML='';m.innerHTML=`<h3>選擇要執掌的球團</h3>${TM.map((t,i)=>`<div class=row>${btn(t[0],`init(${i});done()`)} ${t[1]}</div>`).join('')}${slots()}<h3>讀取備份碼</h3><textarea id=io></textarea>${btn('匯入備份碼','load()')}<p>${msg}</p>`;return}
- st.textContent=`${TM[G.me][0]}　${G.yr}年 ${G.phase=='draft'?'選秀會':'第'+Math.min(G.rd,100)+'／100節'}`;
+ st.textContent=`${TM[G.me][0]}　${G.yr}年 ${G.phase=='draft'?'選秀會':'第'+Math.min(G.rd,days())+'／'+days()+'節'+(G.phase=='season'&&!today(G.rd).length?'（移動日）':'')}`;
  const tabs=G.phase=='draft'?[['draft','選秀'],['team','陣容'],['roster','球員'],['hist','歷史'],['hof','名人堂'],['save','存檔']]:[['home','戰況'],['team','陣容'],['roster','球員'],['stats','排行'],['data','數據'],['field','守備'],['hist','歷史'],['hof','名人堂'],['games','賽事'],['save','存檔']];
  if(!tabs.some(t=>t[0]==V))V=tabs[0][0];nav.innerHTML=tabs.map(t=>btn(t[1],`V='${t[0]}';SEL=null;BOX=null;draw()`,V==t[0])).join('');
  let h=msg?`<p><b>${msg}</b></p>`:'';const T=G.tm[G.me],mine=team(G.me);
  if(SEL!=null&&P(SEL))h+=card(P(SEL));
  else if(V=='draft'){const D=G.D;h+=`<h3>第 ${D.rd} 輪指名</h3><p>${D.rd==1?'各隊同時指名，重複則抽籤':'依順位輪流指名'}。點欄位名稱排序，點姓名看能力。</p>`+draftBoard()+`<h3>選秀名單</h3>`+filters()+`${pending()}<h3>指名紀錄</h3>${D.log.join('<br>')}${growth()}`}
- else if(V=='home'){h+=G.phase=='end'?`<p><b>${G.champ}</b></p>${btn('進入季後：成長、引退與選秀','offseason()')}`:`<div class=row>${btn('下一節','sim(1)')}${btn('一週','sim(6)')}${btn('一個月','sim(24)')}${btn('打完例行賽','sim(100)')}</div>`;
+ else if(V=='home'){h+=G.phase=='end'?`<p><b>${G.champ}</b></p>${btn('進入季後：成長、引退與選秀','offseason()')}`:`<div class=row>${btn('下一節','sim(1)')}${btn('一週','sim(6)')}${btn('一個月','sim(24)')}${btn('打完例行賽','sim(days())')}</div>`;
   const r=rank(),top=G.tm[r[0]];h+=tbl(['球團','勝','敗','和','勝率','勝差','得','失'],r.map(t=>{const x=G.tm[t];return[TM[t][0],x.w,x.l,x.d,pct(t).toFixed(3),((top.w-x.w+x.l-top.l)/2).toFixed(1),x.rs,x.ra]}))+`${growth()}<h3>球隊快訊</h3>${G.news.join('<br>')}`}
- else if(V=='save')h+=slots()+`<h3>備份碼</h3><div class=row>${btn('產生備份碼',"document.getElementById('io').value=JSON.stringify(G)")}${btn('匯入備份碼','load()')}</div><textarea id=io></textarea><h3>球員頭像</h3><div class=row>${btn(AV.on?'關閉頭像':'開啟頭像',"setAV('on')")}</div><h3>重新開局</h3>${btn(G.ask?'再按一次確定刪除':'重新開局','reset()')}`;
+ else if(V=='save')h+=slots()+`<h3>備份碼</h3><div class=row>${btn('產生備份碼',"document.getElementById('io').value=JSON.stringify(G)")}${btn('匯入備份碼','load()')}</div><textarea id=io></textarea><h3>球隊名稱</h3><div class=row>${TM.map((x,i)=>btn('改 '+x[0],`ren(1,${i})`)).join('')}</div><h3>球員頭像</h3><div class=row>${btn(AV.on?'關閉頭像':'開啟頭像',"setAV('on')")}</div><h3>重新開局</h3>${btn(G.ask?'再按一次確定刪除':'重新開局','reset()')}`;
  else if(V=='data')h+=dataView();
  else if(V=='field')h+=fieldView();
  else if(V=='hof')h+=hofView();
  else if(V=='hist')h+=histView();
  else if(V=='team')h+=teamView();
  else if(V=='roster')h+=filters();
- else if(V=='stats'){const all=G.pl.filter(p=>p&&p.t>=0),top=(l,f,v,q,asc)=>`<h3>${l}</h3>`+tbl(['球員','球團',l],all.filter(q).sort((a,b)=>asc?f(a)-f(b):f(b)-f(a)).slice(0,5).map(p=>[nm(p),TM[p.t][0],v(p)])),qb=p=>!isP(p)&&p.s.pa>0&&p.s.pa>=G.rd*.8*3.1,qp=p=>isP(p)&&p.s.o>0&&p.s.o>=G.rd*.8*3;
+ else if(V=='stats'){const all=G.pl.filter(p=>p&&p.t>=0),top=(l,f,v,q,asc)=>`<h3>${l}</h3>`+tbl(['球員','球團',l],all.filter(q).sort((a,b)=>asc?f(a)-f(b):f(b)-f(a)).slice(0,5).map(p=>[nm(p),TM[p.t][0],v(p)])),gp=G.tm[G.me].w+G.tm[G.me].l+G.tm[G.me].d,qb=p=>!isP(p)&&p.s.pa>0&&p.s.pa>=gp*3.1,qp=p=>isP(p)&&p.s.o>0&&p.s.o>=gp*3;
   h+=top('打率',p=>p.s.h/p.s.ab,p=>avg(p.s),qb)+top('全壘打',p=>p.s.hr,p=>p.s.hr,p=>p.s.hr)+top('打點',p=>p.s.rbi,p=>p.s.rbi,p=>p.s.rbi)+top('盜壘',p=>p.s.sb,p=>p.s.sb,p=>p.s.sb)+top('防禦率',p=>p.s.er/p.s.o,p=>era(p.s),qp,1)+top('勝投',p=>p.s.w,p=>p.s.w,p=>p.s.w)+top('救援',p=>p.s.sv,p=>p.s.sv,p=>p.s.sv)+top('奪三振',p=>p.s.so,p=>p.s.so,p=>p.s.so)}
  else h+=gamesView();
  m.innerHTML=h;if(V=='draft'||V=='roster')if(SEL==null)list()}
 function reset(){if(!G.ask){G.ask=1;draw();return}try{localStorage.removeItem(KEY)}catch(e){}G=null;msg='';draw()}
-function load(){try{const x=JSON.parse(document.getElementById('io').value);if(!x.pl||!x.tm)throw 0;G=x;mig();msg='';done()}catch(e){msg='備份碼無法讀取，請確認是否完整貼上';draw()}}
+function load(){try{const x=JSON.parse(document.getElementById('io').value);if(!x.pl||!x.tm)throw 0;G=x;mig();addSixth();msg='';done()}catch(e){msg='備份碼無法讀取，請確認是否完整貼上';draw()}}
 const CL={db:null,base:'',m:[null,null,null],state:'雲端連線中…',arm:'',busy:false};
 const redraw=()=>{if(!G||V=='save')draw()},doc=k=>CL.db.doc(CL.base+k);
-function prog(){const t=G.tm[G.me];return G.yr+'年 '+(G.phase=='draft'?`選秀第${G.D.rd}輪`:(G.phase=='end'?'球季結束':`第${G.rd}／100節`)+` ${t.w}勝${t.l}敗${t.d}和`)}
+function prog(){const t=G.tm[G.me];return G.yr+'年 '+(G.phase=='draft'?`選秀第${G.D.rd}輪`:(G.phase=='end'?'球季結束':`第${G.rd}／${days()}節`)+` ${t.w}勝${t.l}敗${t.d}和`)}
 function slots(){return`<h3>雲端存檔</h3>${CL.state?`<p>${CL.state}</p>`:''}`+(CL.db?CL.m.map((m,i)=>`<p><b>欄位${i+1}</b>　${m?`${m.team}<br>${m.prog}<br>儲存時間 ${new Date(m.at).toLocaleString('zh-TW',{hour12:false})}`:'（空）'}</p><div class=row>${G?btn(CL.arm=='s'+i?'再按一次覆蓋':'存入',`cSave(${i})`):''}${m?btn(CL.arm=='l'+i?'再按一次讀取':'讀取',`cLoad(${i})`):''}</div>`).join(''):'')}
 async function cloud(){try{const c=window.claude,db=await c.use('db'),u=await c.use('user'),id=db&&u&&await u.id();if(!id)throw 0;CL.base='data/users/'+id+'/';CL.db=db;for(let i=0;i<3;i++){const d=await doc('slot'+i).get();CL.m[i]=d.exists?d.data():null}CL.state=''}catch(e){CL.db=null;CL.state='雲端存檔目前無法使用，請改用備份碼'}redraw()}
 async function cSave(i){if(CL.busy)return;const old=CL.m[i];if(old&&CL.arm!='s'+i){CL.arm='s'+i;draw();return}CL.busy=true;CL.arm='';CL.state='儲存中，請勿關閉…';
  const txt=JSON.stringify(G),g=old?1-old.g:0,meta={g,n:Math.ceil(txt.length/20000),team:TM[G.me][0],prog:prog(),at:Date.now()};draw();
  try{for(let c=0;c<meta.n;c++)await doc(`s${i}_${g}_${c}`).set({t:txt.slice(c*20000,(c+1)*20000)});await doc('slot'+i).set(meta);CL.m[i]=meta;CL.state=`已存入欄位${i+1}`}catch(e){CL.state='儲存失敗，請稍後再試'}CL.busy=false;redraw()}
 async function cLoad(i){if(CL.busy)return;if(G&&CL.arm!='l'+i){CL.arm='l'+i;draw();return}CL.busy=true;CL.arm='';CL.state='讀取中…';draw();const m=CL.m[i];
- try{let t='';for(let c=0;c<m.n;c++)t+=(await doc(`s${i}_${m.g}_${c}`).get()).data().t;const x=JSON.parse(t);G=x;delete G.ask;mig();SEL=null;msg='';CL.state=`已讀取欄位${i+1}`;V='save';done()}catch(e){CL.state='讀取失敗，目前進度未變動';redraw()}CL.busy=false}
-try{G=JSON.parse(localStorage.getItem(KEY));if(G){delete G.ask;mig()}}catch(e){}
+ try{let t='';for(let c=0;c<m.n;c++)t+=(await doc(`s${i}_${m.g}_${c}`).get()).data().t;const x=JSON.parse(t);G=x;delete G.ask;mig();addSixth();SEL=null;msg='';CL.state=`已讀取欄位${i+1}`;V='save';done()}catch(e){CL.state='讀取失敗，目前進度未變動';redraw()}CL.busy=false}
+const addSixth=()=>{if(G&&G.tm.length<6&&G.phase=='season'&&G.rd==0)expand()};
+try{G=JSON.parse(localStorage.getItem(KEY));if(G){delete G.ask;mig();addSixth()}}catch(e){}
 draw();cloud();
 </script>
